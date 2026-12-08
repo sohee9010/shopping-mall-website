@@ -121,4 +121,10 @@ export const SWATCH_OPTION_NAMES = ['색상', '호수']
 // 'kairn' = 가상 고글 브랜드 KAIRN 캠페인 히어로(사용자 제공 프롬프트, 시안 1)
 // 'etage' = 기존 ÉTAGE 기획전 슬라이드(D-2)
 // 이 값 하나만 바꾸면 홈 히어로가 바뀐다 (세 파일 모두 그대로 유지)
-export const HOME_HERO: 'vell' | 'kairn' | 'etage' = 'vell'
+// 2026-12-08: 사이트 전체 톤과 맞는 'etage'로 되돌림. Maison Vell 룩북은 'vell' + HOME_SECTIONS 'lookbook'으로 다시 켤 수 있다
+export const HOME_HERO: 'vell' | 'kairn' | 'etage' = 'etage'
+
+// 홈 히어로 아래 섹션(Trending Now·층 안내·이번 주 기획·층별 룩북) 스타일
+// 'clean'    = ÉTAGE 에디토리얼 (히어로 시안 이전, D-2~D-4)
+// 'lookbook' = Maison Vell 히어로 톤으로 맞춘 버전 (#35·#36)
+export const HOME_SECTIONS: 'clean' | 'lookbook' = 'clean'
