@@ -446,3 +446,10 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/refund-order/deno.json"
 entrypoint = "./functions/refund-order/index.ts"
+
+[functions.recommend-alternatives]
+enabled = true
+# 함수 안에서 사용자 토큰을 직접 확인한다 (로그인 필수). AI 키는 함수 비밀 값 GEMINI_API_KEY
+verify_jwt = false
+import_map = "./functions/recommend-alternatives/deno.json"
+entrypoint = "./functions/recommend-alternatives/index.ts"
