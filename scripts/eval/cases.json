@@ -1,0 +1,25 @@
+{
+  "설명": "AI 대안 추천 평가용 20개. AI를 실행하기 전에 만들어 커밋했고, 결과를 본 뒤 바꾸지 않는다. photo는 그 상품의 사진을 올린다는 뜻이며, 같은 상품은 양쪽 채점에서 뺀다. keyword는 고객이 검색창에 직접 칠 만한 핵심 단어, priceFilter는 검색 화면의 가격 필터에 직접 넣을 값.",
+  "cases": [
+    { "id": "I01", "photo": "OFFBEAT STUDIO 램스울 크루넥 니트", "gender": "남성", "kind": "상의", "text": "", "query": "차콜 니트", "keyword": "니트", "expect": { "category": ["니트"], "colors": ["차콜", "그레이", "블랙"] } },
+    { "id": "I02", "photo": "OFFBEAT STUDIO 헤비웨이트 티셔츠", "gender": "남성", "kind": "상의", "text": "", "query": "흰색 티셔츠", "keyword": "티셔츠", "expect": { "category": ["티셔츠"], "colors": ["화이트", "아이보리", "크림"] } },
+    { "id": "I03", "photo": "LUNELLE 타이 웨이스트 와이드 팬츠", "gender": "여성", "kind": "하의", "text": "", "query": "핑크 와이드 팬츠", "keyword": "와이드", "expect": { "category": ["팬츠"], "fits": ["relaxed", "oversized"] } },
+    { "id": "I04", "photo": "SABLE & CO. 아이보리 플리츠 맥시 스커트", "gender": "여성", "kind": "하의", "text": "", "query": "아이보리 스커트", "keyword": "스커트", "expect": { "category": ["스커트"] } },
+    { "id": "I05", "photo": "OFFBEAT STUDIO 셀비지 스트레이트 데님", "gender": "남성", "kind": "하의", "text": "", "query": "블랙 데님", "keyword": "데님", "expect": { "category": ["데님"], "colors": ["블랙", "차콜", "그레이"] } },
+    { "id": "I06", "photo": "OFFBEAT STUDIO 램스울 크루넥 니트", "gender": "남성", "kind": "상의", "text": "10만 원 이하, 덜 붙게, 출근용", "query": "10만 원 이하, 덜 붙게, 출근용", "keyword": "릴랙스", "priceFilter": { "maxPrice": 100000 }, "expect": { "maxPrice": 100000, "fits": ["relaxed", "oversized"], "occasions": ["work"] } },
+    { "id": "I07", "photo": "GREYMONT 울 테이퍼드 슬랙스", "gender": "남성", "kind": "하의", "text": "좀 더 여유 있게, 9만 원 이하", "query": "좀 더 여유 있게, 9만 원 이하", "keyword": "와이드", "priceFilter": { "maxPrice": 90000 }, "expect": { "maxPrice": 90000, "fits": ["relaxed", "oversized"] } },
+    { "id": "I08", "photo": "SABLE & CO. 벌룬 슬리브 새틴 블라우스", "gender": "여성", "kind": "상의", "text": "핑크 말고, 10만 원 이하 출근용", "query": "핑크 말고, 10만 원 이하 출근용", "keyword": "블라우스", "priceFilter": { "maxPrice": 100000 }, "expect": { "maxPrice": 100000, "occasions": ["work"], "excludeColors": ["핑크"] } },
+    { "id": "I09", "photo": "LUNELLE 아이보리 스트레이트 팬츠", "gender": "여성", "kind": "하의", "text": "어두운 색으로, 10만 원 이하", "query": "어두운 색으로, 10만 원 이하", "keyword": "팬츠", "priceFilter": { "maxPrice": 100000 }, "expect": { "maxPrice": 100000, "colors": ["블랙", "차콜", "네이비", "브라운", "버건디", "인디고"] } },
+    { "id": "I10", "photo": "SABLE & CO. 코튼 핀턱 블라우스", "gender": "여성", "kind": "상의", "text": "면접에 입을 단정한 옷으로", "query": "면접에 입을 단정한 옷으로", "keyword": "블라우스", "expect": { "occasions": ["work"], "formalityMin": 4 } },
+    { "id": "S01", "gender": "남성", "kind": "하의", "text": "8만 원 이하 청바지", "query": "8만 원 이하 청바지", "keyword": "데님", "priceFilter": { "maxPrice": 80000 }, "expect": { "maxPrice": 80000, "materials": ["denim"] } },
+    { "id": "S02", "gender": "여성", "kind": "상의", "text": "면접에 입을 단정한 블라우스, 10만 원 이하", "query": "면접에 입을 단정한 블라우스, 10만 원 이하", "keyword": "블라우스", "priceFilter": { "maxPrice": 100000 }, "expect": { "category": ["블라우스"], "maxPrice": 100000, "occasions": ["work"], "formalityMin": 4 } },
+    { "id": "S03", "gender": "여성", "kind": "하의", "text": "통 넓은 바지, 너무 캐주얼하지 않은 걸로", "query": "통 넓은 바지, 너무 캐주얼하지 않은 걸로", "keyword": "와이드", "expect": { "category": ["팬츠"], "fits": ["relaxed", "oversized"], "excludeStyles": ["casual"] } },
+    { "id": "S04", "gender": "남성", "kind": "상의", "text": "9만 원 이하 니트, 오버핏은 싫어", "query": "9만 원 이하 니트, 오버핏은 싫어", "keyword": "니트", "priceFilter": { "maxPrice": 90000 }, "expect": { "category": ["니트"], "maxPrice": 90000, "fits": ["slim", "regular", "relaxed"] } },
+    { "id": "S05", "gender": "여성", "kind": "상의", "text": "데이트할 때 입을 새틴 블라우스", "query": "데이트할 때 입을 새틴 블라우스", "keyword": "새틴", "expect": { "materials": ["satin"], "occasions": ["date"] } },
+    { "id": "S06", "gender": "남성", "kind": "하의", "text": "운동할 때 입을 편한 바지, 12만 원 이하", "query": "운동할 때 입을 편한 바지, 12만 원 이하", "keyword": "트레이닝", "priceFilter": { "maxPrice": 120000 }, "expect": { "maxPrice": 120000, "occasions": ["active"] } },
+    { "id": "S07", "gender": "여성", "kind": "상의", "text": "검은색 빼고 10만 원 이하 출근룩", "query": "검은색 빼고 10만 원 이하 출근룩", "keyword": "블라우스", "priceFilter": { "maxPrice": 100000 }, "expect": { "maxPrice": 100000, "occasions": ["work"], "excludeColors": ["블랙"] } },
+    { "id": "S08", "gender": "남성", "kind": "상의", "text": "5만 원대 셔츠", "query": "5만 원대 셔츠", "keyword": "셔츠", "priceFilter": { "minPrice": 50000, "maxPrice": 59999 }, "expect": { "category": ["셔츠"], "minPrice": 50000, "maxPrice": 59999 } },
+    { "id": "S09", "gender": "여성", "kind": "하의", "text": "10만 원 넘는 울 슬랙스", "query": "10만 원 넘는 울 슬랙스", "keyword": "슬랙스", "priceFilter": { "minPrice": 100000 }, "expect": { "category": ["팬츠"], "minPrice": 100000, "materials": ["wool"] } },
+    { "id": "S10", "gender": "남성", "kind": "상의", "text": "린넨 셔츠, 10만 원에서 13만 원 사이", "query": "린넨 셔츠, 10만 원에서 13만 원 사이", "keyword": "린넨", "priceFilter": { "minPrice": 100000, "maxPrice": 130000 }, "expect": { "category": ["셔츠"], "minPrice": 100000, "maxPrice": 130000, "materials": ["linen"] } }
+  ]
+}
