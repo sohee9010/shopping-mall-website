@@ -1,5 +1,5 @@
 -- =====================================================================
--- 상의·하의 80개 태그 (기존 26 + 추가 54) — 로컬 시드와 클라우드에서 함께 쓰는 파일
+-- 상의·하의 91개 태그 (기존 26 + 추가 65) — 로컬 시드와 클라우드에서 함께 쓰는 파일
 -- =====================================================================
 -- 기준: 상품명·옵션·설명. 일부 기존 상품은 사진이 상품명과 달라(예: 린넨 셔츠에 재킷 사진) 사진보다 상품명을 우선했다.
 -- 값의 뜻은 마이그레이션 20261228130000_product_tags.sql 참고
@@ -92,7 +92,18 @@ begin
   ('GREYMONT 코듀로이 스트레이트 팬츠', 'regular', '{corduroy}', '{classic,casual}', '{daily}', 2, '{}'),
   ('OFFBEAT STUDIO 카고 와이드 팬츠', 'oversized', '{cotton}', '{street}', '{daily}', 1, '{}'),
   ('OFFBEAT STUDIO 빈티지 스트레이트 데님', 'regular', '{denim}', '{casual,street}', '{daily}', 1, '{}'),
-  ('OFFBEAT STUDIO 나일론 트랙 팬츠', 'relaxed', '{blend}', '{sporty}', '{active}', 1, '{}')
+  ('OFFBEAT STUDIO 나일론 트랙 팬츠', 'relaxed', '{blend}', '{sporty}', '{active}', 1, '{}'),
+  ('SABLE & CO. 릴랙스 스트라이프 셔츠', 'relaxed', '{cotton}', '{classic,minimal}', '{work,daily}', 4, '{}'),
+  ('LUNELLE 루즈핏 하이게이지 니트', 'relaxed', '{knit}', '{minimal}', '{work,daily}', 4, '{}'),
+  ('GREYMONT 릴랙스 텐셀 셔츠', 'relaxed', '{blend}', '{minimal}', '{work,daily}', 4, '{}'),
+  ('GREYMONT 와이드칼라 포플린 셔츠', 'relaxed', '{cotton}', '{classic}', '{work,formal}', 5, '{}'),
+  ('OFFBEAT STUDIO 릴랙스 하이게이지 니트', 'relaxed', '{knit}', '{minimal}', '{work,daily}', 3, '{}'),
+  ('LUNELLE 투턱 와이드 슬랙스', 'relaxed', '{blend}', '{classic,minimal}', '{work,formal}', 5, '{}'),
+  ('LUNELLE 플루이드 와이드 팬츠', 'relaxed', '{blend}', '{minimal,feminine}', '{work,daily}', 4, '{}'),
+  ('SABLE & CO. 플리츠 롱 스커트', 'relaxed', '{blend}', '{classic,feminine}', '{work,date}', 4, '{}'),
+  ('GREYMONT 릴랙스 테이퍼드 슬랙스', 'relaxed', '{blend}', '{minimal}', '{work,daily}', 4, '{}'),
+  ('GREYMONT 투턱 와이드 슬랙스', 'relaxed', '{blend}', '{classic}', '{work,formal}', 5, '{}'),
+  ('OFFBEAT STUDIO 와이드 치노 팬츠', 'relaxed', '{cotton}', '{casual,minimal}', '{work,daily}', 3, '{}')
   ) as t(name, fit, materials, styles, occasions, formality, colors);
   select count(*) into v_expected from _tags;
 
