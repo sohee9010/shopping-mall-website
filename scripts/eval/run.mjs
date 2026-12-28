@@ -4,6 +4,7 @@
 // node scripts/eval/run.mjs --check   AI 없이 테스트마다 정답 상품이 몇 개인지만 확인
 // node scripts/eval/run.mjs           실제 실행 → docs/eval/results.json, results.md (Gemini 호출, 약 5분)
 // node scripts/eval/run.mjs --report  저장된 results.json으로 results.md만 다시 만든다 (AI 호출 없음)
+//   옵션: --cases <테스트 파일> --out <docs/eval의 결과 이름> (기본: cases.json, results)
 //   먼저 켜 둘 것: npm run db:start, npx supabase functions serve --env-file supabase/functions/.env
 //
 // 비교 대상 (모두 첫 5개만 채점)
@@ -20,7 +21,9 @@ import { createClient } from '@supabase/supabase-js'
 process.loadEnvFile('.env.local')
 const { VITE_SUPABASE_URL: URL_, VITE_SUPABASE_ANON_KEY: ANON, SUPABASE_LOCAL_SECRET_KEY: SECRET } = process.env
 if (!/^http:\/\/(127\.0\.0\.1|localhost)/.test(URL_ ?? '')) throw new Error('로컬 DB에서만 실행합니다')
-const { cases } = JSON.parse(readFileSync('scripts/eval/cases.json', 'utf8'))
+const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i < 0 ? fallback : process.argv[i + 1] }
+const { cases } = JSON.parse(readFileSync(`scripts/eval/${arg('--cases', 'cases.json')}`, 'utf8'))
+const OUT = `docs/eval/${arg('--out', 'results')}`
 const TOP = 5
 const GAP_MS = 14_000 // 무료 등급의 분당 호출 제한에 걸리지 않게 요청 사이를 띄운다. 응답 시간에는 넣지 않는다
 const GROUP = { 12: ['여성', '상의'], 14: ['여성', '하의'], 22: ['남성', '상의'], 23: ['남성', '하의'] }
@@ -62,7 +65,7 @@ const answersOf = (c) => [...products.values()].filter((p) => p.name !== c.photo
 if (process.argv.includes('--check')) {
   for (const c of cases) console.log(c.id, `정답 ${answersOf(c)}개`, c.photo && ![...products.values()].some((p) => p.name === c.photo) ? '사진 상품 없음!' : '', '|', c.text || `(사진만) ${c.photo}`)
 } else if (process.argv.includes('--report')) {
-  const saved = JSON.parse(readFileSync('docs/eval/results.json', 'utf8'))
+  const saved = JSON.parse(readFileSync(`${OUT}.json`, 'utf8'))
   report(saved.rows, saved.ranAt)
 } else await main()
 
@@ -113,7 +116,7 @@ async function main() {
   }
   await vite.close()
   const ranAt = new Date().toISOString()
-  writeFileSync('docs/eval/results.json', JSON.stringify({ ranAt, rows }, null, 2) + '\n')
+  writeFileSync(`${OUT}.json`, JSON.stringify({ ranAt, rows }, null, 2) + '\n')
   report(rows, ranAt)
 }
 
@@ -131,16 +134,16 @@ function report(rows, ranAt) {
   const line = (label, fn) => `| ${label} | ${['A', 'B', 'C'].map(fn).join(' | ')} |`
   const avg = (list, k) => pct(list.reduce((s, r) => s + rate(r, k), 0) / list.length)
   const photo = rows.filter((r) => r.id.startsWith('I'))
-  const text = rows.filter((r) => r.id.startsWith('S'))
+  const text = rows.filter((r) => !r.id.startsWith('I'))
   const md = `# AI 대안 추천 평가 결과
 
 자동 생성: \`node scripts/eval/run.mjs\` (${new Date(ranAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })} 실행, 로컬 DB, 테스트당 1회)
 
 | | A 문장 그대로 검색 | B 핵심어 + 가격 필터 | C AI 추천 |
 |---|---|---|---|
-${line('조건 일치율 (전체 20개)', (k) => avg(rows, k))}
-${line('조건 일치율 (사진 10개)', (k) => avg(photo, k))}
-${line('조건 일치율 (문장 10개)', (k) => avg(text, k))}
+${line(`조건 일치율 (전체 ${rows.length}개)`, (k) => avg(rows, k))}${photo.length ? `
+${line(`조건 일치율 (사진 ${photo.length}개)`, (k) => avg(photo, k))}
+${line(`조건 일치율 (문장 ${text.length}개)`, (k) => avg(text, k))}` : ''}
 ${line('조건 일치율 (성별·상하의는 채점에서 제외)', (k) => pct(rows.reduce((s, r) => s + looseRate(r, k), 0) / rows.length))}
 ${line('맞는 상품을 1개 이상 찾은 테스트', (k) => { const has = rows.filter((r) => r.answers); return `${has.filter((r) => good(r[k])).length} / ${has.length}` })}
 ${line('보여 준 상품 중 조건에 맞는 상품', (k) => `${rows.reduce((s, r) => s + good(r[k]), 0)} / ${rows.reduce((s, r) => s + r[k].items.length, 0)}`)}
@@ -164,6 +167,6 @@ ${rows.map((r) => {
     return `| ${r.id} | ${c.photo ? '사진' : ''}${c.photo && c.text ? ' + ' : ''}${c.text} (${c.gender} ${c.kind}) | ${r.answers} | ${['A', 'B', 'C'].map((k) => `${good(r[k])}/${r[k].items.length}`).join(' | ')} | ${bad || '-'} |`
   }).join('\n')}
 `
-  writeFileSync('docs/eval/results.md', md)
+  writeFileSync(`${OUT}.md`, md)
   console.log(md.split('\n## ')[0])
 }
