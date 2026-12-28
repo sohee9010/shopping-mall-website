@@ -3,6 +3,7 @@
 // =====================================================================
 // node scripts/eval/run.mjs --check   AI 없이 테스트마다 정답 상품이 몇 개인지만 확인
 // node scripts/eval/run.mjs           실제 실행 → docs/eval/results.json, results.md (Gemini 호출, 약 5분)
+// node scripts/eval/run.mjs --report  저장된 results.json으로 results.md만 다시 만든다 (AI 호출 없음)
 //   먼저 켜 둘 것: npm run db:start, npx supabase functions serve --env-file supabase/functions/.env
 //
 // 비교 대상 (모두 첫 5개만 채점)
@@ -60,7 +61,9 @@ let products = await loadProducts()
 const answersOf = (c) => [...products.values()].filter((p) => p.name !== c.photo && !wrong(p, c).length).length
 if (process.argv.includes('--check')) {
   for (const c of cases) console.log(c.id, `정답 ${answersOf(c)}개`, c.photo && ![...products.values()].some((p) => p.name === c.photo) ? '사진 상품 없음!' : '', '|', c.text || `(사진만) ${c.photo}`)
-  process.exitCode = 0
+} else if (process.argv.includes('--report')) {
+  const saved = JSON.parse(readFileSync('docs/eval/results.json', 'utf8'))
+  report(saved.rows, saved.ranAt)
 } else await main()
 
 async function main() {
@@ -109,14 +112,20 @@ async function main() {
     console.log(c.id, `정답 ${row.answers}`, ...['A', 'B', 'C'].map((k) => `${k} ${row[k].items.filter((x) => !x.wrong.length).length}/${row[k].items.length} ${row[k].ms}ms`), row.C.mode)
   }
   await vite.close()
-  writeFileSync('docs/eval/results.json', JSON.stringify({ ranAt: new Date().toISOString(), rows }, null, 2) + '\n')
-  report(rows)
+  const ranAt = new Date().toISOString()
+  writeFileSync('docs/eval/results.json', JSON.stringify({ ranAt, rows }, null, 2) + '\n')
+  report(rows, ranAt)
 }
 
-function report(rows) {
+function report(rows, ranAt) {
   const good = (r) => r.items.filter((x) => !x.wrong.length).length
   // 정답 상품이 없는 테스트는 아무것도 보여 주지 않아야 맞다
   const rate = (row, k) => (row[k].items.length ? good(row[k]) / row[k].items.length : row.answers ? 0 : 1)
+  // 기존 검색 화면에는 성별·상하의 선택이 없다 → 그 차이를 뺀 비교도 함께 낸다
+  const looseRate = (row, k) => {
+    const ok = row[k].items.filter((x) => x.wrong.every((w) => w === '성별' || w === '상하의')).length
+    return row[k].items.length ? ok / row[k].items.length : row.answers ? 0 : 1
+  }
   const pct = (n) => `${Math.round(n * 100)}%`
   const median = (v) => { const s = [...v].sort((x, y) => x - y); return Math.round((s[Math.floor((s.length - 1) / 2)] + s[Math.ceil((s.length - 1) / 2)]) / 2) }
   const line = (label, fn) => `| ${label} | ${['A', 'B', 'C'].map(fn).join(' | ')} |`
@@ -125,13 +134,14 @@ function report(rows) {
   const text = rows.filter((r) => r.id.startsWith('S'))
   const md = `# AI 대안 추천 평가 결과
 
-자동 생성: \`node scripts/eval/run.mjs\` (${new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })} 실행, 로컬 DB, 테스트당 1회)
+자동 생성: \`node scripts/eval/run.mjs\` (${new Date(ranAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })} 실행, 로컬 DB, 테스트당 1회)
 
 | | A 문장 그대로 검색 | B 핵심어 + 가격 필터 | C AI 추천 |
 |---|---|---|---|
 ${line('조건 일치율 (전체 20개)', (k) => avg(rows, k))}
 ${line('조건 일치율 (사진 10개)', (k) => avg(photo, k))}
 ${line('조건 일치율 (문장 10개)', (k) => avg(text, k))}
+${line('조건 일치율 (성별·상하의는 채점에서 제외)', (k) => pct(rows.reduce((s, r) => s + looseRate(r, k), 0) / rows.length))}
 ${line('맞는 상품을 1개 이상 찾은 테스트', (k) => { const has = rows.filter((r) => r.answers); return `${has.filter((r) => good(r[k])).length} / ${has.length}` })}
 ${line('보여 준 상품 중 조건에 맞는 상품', (k) => `${rows.reduce((s, r) => s + good(r[k]), 0)} / ${rows.reduce((s, r) => s + r[k].items.length, 0)}`)}
 ${line('품절 상품을 보여 준 수', (k) => rows.reduce((s, r) => s + r[k].items.filter((x) => x.soldOut).length, 0))}
@@ -139,6 +149,8 @@ ${line('응답 시간 중앙값', (k) => `${median(rows.map((r) => r[k].ms))}ms`
 ${line('응답 시간 최댓값', (k) => `${Math.max(...rows.map((r) => r[k].ms))}ms`)}
 
 - 조건 일치율: 첫 ${TOP}개 중 기대 조건을 **모두** 만족한 비율을 테스트마다 구해 평균. 맞는 상품이 있는데 아무것도 못 보여 주면 0%, 맞는 상품이 없을 때 아무것도 안 보여 주면 100%.
+- '성별·상하의 제외' 줄은 결과를 본 뒤 추가했다. 기존 검색에는 성별 선택이 없어 불리하므로, 그 영향을 뺀 값도 보여 주기 위해서다.
+- 품절 상품이 0개인 것은 기존 검색도 판매 중인 상품만 보여 주기 때문에 AI 추천만의 장점은 아니다.
 - AI 추천의 가격이 DB와 다른 상품: ${rows.reduce((s, r) => s + r.C.priceMismatch, 0)}개
 - AI 추천의 처리 방식: ${Object.entries(Object.groupBy(rows, (r) => r.C.mode)).map(([m, v]) => `${m} ${v.length}건`).join(', ')} (ai = AI가 고름, tags = AI 선택 실패로 비슷한 순서, basic = 일반 검색으로 대체, none = 맞는 상품 없음)
 
