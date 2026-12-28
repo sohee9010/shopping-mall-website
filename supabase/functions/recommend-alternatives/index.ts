@@ -15,7 +15,7 @@ import '@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from '@supabase/supabase-js'
 import {
   buildConditions, cleanConditions, cleanFeatures, detectImageType, EMPTY_CONDITIONS, matches, MAX_IMAGE_BYTES, MAX_PICKS,
-  parsePrice, rank, refine, suggest, verifyPicks,
+  parsePrice, rank, refine, suggest, summarize, verifyPicks,
 } from './core.ts'
 import type { Candidate, Conditions, Features } from './core.ts'
 import { choose, readImage, readSentence } from './gemini.ts'
@@ -191,6 +191,7 @@ async function handle(req: Request): Promise<Response> {
       id: p.id, name: p.name, brand: p.brand, price: p.price, stock: p.stock, image: p.image,
       colors: p.colors.filter((x) => !conditions.excludeColors.includes(x)), reason,
     })),
+    summary: summarize(features, conditions),
     state: { features, conditions },
   })
 }

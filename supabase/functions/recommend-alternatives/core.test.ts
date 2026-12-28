@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   buildConditions, cleanConditions, cleanFeatures, detectImageType, EMPTY_CONDITIONS as E, matches, parsePrice, rank, refine,
-  safeReason, suggest, verifyPicks,
+  safeReason, suggest, summarize, verifyPicks,
 } from './core.ts'
 import type { Candidate } from './core.ts'
 
@@ -92,4 +92,12 @@ test('이미지 형식은 실제 바이트로 확인한다', () => {
   assert.equal(detectImageType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0])), 'image/jpeg')
   assert.equal(detectImageType(new TextEncoder().encode('<svg onload=alert(1)>')), null)
   assert.equal(detectImageType(new Uint8Array()), null)
+})
+
+test('화면용 요약은 적용한 조건만 한글로 보여 준다', () => {
+  assert.deepEqual(summarize(null, E), { features: [], conditions: [] })
+  const s = summarize({ subtype: '니트', colors: ['차콜'], fit: 'regular', materials: ['knit', 'wool'], styles: [], formality: 3 },
+    { ...E, maxPrice: 100_000, fits: ['relaxed', 'oversized'], occasions: ['work'], excludeColors: ['블랙'] })
+  assert.deepEqual(s.features, ['니트', '차콜', '기본 핏', '울'])
+  assert.deepEqual(s.conditions, ['100,000원 이하', '여유 있는 핏·오버핏', '출근', '블랙 제외'])
 })

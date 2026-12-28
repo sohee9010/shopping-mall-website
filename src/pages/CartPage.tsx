@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, Gift, Heart, Minus, Plus, ShoppingBag, Trash2 }
 import Icon from '../components/Icon'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCartContext } from '../context/CartContext'
+import ProductImage from '../components/product/ProductImage'
 import { useCouponContext } from '../context/CouponContext'
 import { useUser } from '../context/UserContext'
 
@@ -137,7 +138,7 @@ const CartPage: React.FC = () => {
                     </div>
 
                     <div className="flex-shrink-0 w-24 h-24">
-                      <img src={item.product.image} alt={item.product.name} className="w-full h-full object-cover rounded-lg" />
+                      <ProductImage src={item.product.image} alt={item.product.name} className="w-full h-full object-cover rounded-lg" />
                     </div>
 
                     <div className="flex-1 min-w-0">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import ProductCard, { ProductGrid, ProductGridSkeleton } from './product/ProductCard'
 import { ArrowDown, ArrowUp, Search } from 'lucide-react'
 import Icon from './Icon'
@@ -342,6 +342,9 @@ const SearchComponent: React.FC = () => {
             </div>
           )}
         </form>
+        <Link to="/alternatives" className="mt-5 inline-block text-sm text-etage-ink underline underline-offset-4 hover:opacity-70">
+          사진이나 원하는 조건으로 비슷한 옷 찾기
+        </Link>
       </div>
 
       {/* 검색 결과가 있을 때만 표시 */}

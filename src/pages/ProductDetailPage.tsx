@@ -18,6 +18,7 @@ import { Product } from '../types'
 import { Heart, Plus } from 'lucide-react'
 import Icon from '../components/Icon'
 import ZoomImage from '../components/product/ZoomImage'
+import ProductImage from '../components/product/ProductImage'
 
 // 상품 상세 (D-5 재작성): 구매에 필요한 것만 깔끔하게
 // - 데스크톱: 왼쪽 세로 썸네일 + 큰 이미지 / 오른쪽 정보 패널(스크롤해도 따라옴), 브랜드명 → 브랜드 페이지
@@ -208,7 +209,7 @@ const ProductDetailPage: React.FC = () => {
               >
                 {gallery.map((src, i) => (
                   <div key={src} className="aspect-product w-full shrink-0 snap-start bg-etage-canvas">
-                    <img src={src} alt={i === 0 ? product.name : ''} className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+                    <ProductImage src={src} alt={i === 0 ? product.name : ''} className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
                   </div>
                 ))}
               </div>
@@ -233,7 +234,7 @@ const ProductDetailPage: React.FC = () => {
                       aria-pressed={activeImage === i}
                       className={`aspect-product overflow-hidden bg-etage-canvas outline-offset-2 ${activeImage === i ? 'outline outline-1 outline-etage-ink' : 'opacity-70 hover:opacity-100'}`}
                     >
-                      <img src={src} alt="" className="h-full w-full object-cover" />
+                      <ProductImage src={src} alt="" className="h-full w-full object-cover" />
                     </button>
                   ) : (
                     <div key={`empty-${i}`} aria-hidden="true" className="aspect-product border border-dashed border-etage-line bg-etage-canvas/50" />

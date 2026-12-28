@@ -226,6 +226,22 @@ export function refine(action: 'cheaper' | 'neater', c: Conditions, shown: Candi
 // ---- 조건 풀기 제안 ----
 const wonText = (n: number) => `${n.toLocaleString('ko-KR')}원`
 
+/** 화면에 보여 줄 요약: AI가 사진과 문장을 어떻게 이해했는지 사용자가 확인할 수 있게 한다 */
+export function summarize(f: Features | null, c: Conditions): { features: string[]; conditions: string[] } {
+  const join = (v: string[]) => (v.length ? [v.map(label).join('·')] : [])
+  const price = c.minPrice !== null && c.maxPrice !== null ? [`${wonText(c.minPrice)}~${wonText(c.maxPrice)}`]
+    : c.maxPrice !== null ? [`${wonText(c.maxPrice)} 이하`] : c.minPrice !== null ? [`${wonText(c.minPrice)} 이상`] : []
+  const excluded = [...c.excludeColors, ...c.excludeMaterials, ...c.excludeStyles]
+  return {
+    features: f ? [...(f.subtype ? [f.subtype] : []), ...join(f.colors), ...(f.fit ? [label(f.fit)] : []), ...join(f.materials.filter((m) => label(m) !== f.subtype)), ...join(f.styles)] : [],
+    conditions: [
+      ...price, ...join(c.fits), ...join(c.occasions), ...join(c.styles), ...join(c.colors), ...join(c.materials),
+      ...(c.formalityMin !== null ? [`단정함 ${c.formalityMin}단계 이상`] : []),
+      ...(excluded.length ? [`${excluded.map(label).join('·')} 제외`] : []),
+    ],
+  }
+}
+
 /** 조건을 하나씩(안 되면 가격과 함께 둘) 풀어 보고, 실제로 상품이 더 나오는 것만 제안한다 */
 export function suggest(all: Candidate[], c: Conditions): Suggestion[] {
   const base = all.filter((p) => matches(p, c)).length

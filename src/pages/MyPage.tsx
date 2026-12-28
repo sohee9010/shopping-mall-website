@@ -14,6 +14,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import MyPageLayout from '../components/mypage/MyPageLayout'
 import ReasonDialog, { type RequestKind } from '../components/mypage/ReasonDialog'
+import ProductImage from '../components/product/ProductImage'
 import Dialog, { secondaryButton } from '../components/ui/Dialog'
 import { useCouponContext } from '../context/CouponContext'
 import { useUser } from '../context/UserContext'
@@ -301,7 +302,7 @@ const OrderCard = ({ order, onDetail, onInquiry, onRequest }: OrderCardProps) =>
         return (
           <li key={i} className="flex gap-4">
             <div className="aspect-product w-20 flex-shrink-0 overflow-hidden bg-etage-canvas sm:w-24">
-              {item.image && <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover" />}
+              <ProductImage src={item.image} alt="" loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0 flex-1 py-1">
               {item.brand && <p className="text-[11px] font-medium uppercase tracking-label text-etage-muted">{item.brand}</p>}
@@ -433,7 +434,7 @@ const OrderDetailDialog = ({ order, onClose, onRequest }: OrderDetailDialogProps
             return (
               <li key={i} className="flex gap-4 py-4">
                 <div className="aspect-product w-16 flex-shrink-0 overflow-hidden bg-etage-canvas">
-                  {item.image && <img src={item.image} alt="" className="h-full w-full object-cover" />}
+                  <ProductImage src={item.image} alt="" className="h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0 flex-1 text-sm">
                   {item.brand && <p className="text-[11px] font-medium uppercase tracking-label text-etage-muted">{item.brand}</p>}

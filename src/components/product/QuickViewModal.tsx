@@ -11,6 +11,7 @@ import Icon from '../Icon'
 import { useUser } from '../../context/UserContext'
 import { formatKRW } from '../../utils/format'
 import OptionSelector from './OptionSelector'
+import ProductImage from './ProductImage'
 
 // Quick View (D-3): 목록에서 페이지 이동 없이 옵션을 고르고 장바구니에 담는 모달
 // - 옵션 규칙·화면은 상품 상세와 같은 useVariantSelection·OptionSelector를 쓴다 (품절 조합·추가금·재고 상한이 같게)
@@ -120,7 +121,7 @@ const QuickViewModal: React.FC<QuickViewModalProps> = ({ productId, onClose }) =
           <div className="grid sm:grid-cols-2">
             <div className="bg-etage-canvas">
               <div className="aspect-product overflow-hidden">
-                <img src={gallery[activeImage]} alt={product.name} className="h-full w-full object-cover" />
+                <ProductImage src={gallery[activeImage]} alt={product.name} className="h-full w-full object-cover" />
               </div>
               {gallery.length > 1 && (
                 <div className="flex gap-2 p-3">

@@ -22,6 +22,7 @@ import FindIdPage from './pages/FindIdPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import SearchPage from './pages/SearchPage'
+import AlternativesPage from './pages/AlternativesPage'
 import CreditsPage from './pages/CreditsPage'
 
 import MyPage from './pages/MyPage'
@@ -152,6 +153,7 @@ const AppContent: React.FC = () => {
             <Route path="/order-tracking" element={<Navigate to="/mypage" replace />} />
             <Route path="/coupon" element={<CouponPage />} />
             <Route path="/search" element={<SearchPage />} />
+            <Route path="/alternatives" element={<AlternativesPage />} />
             <Route path="/credits" element={<CreditsPage />} />
             {/* 문의 관련 라우트 추가 */}
             <Route path="/inquiry" element={<InquiryPage />} />
