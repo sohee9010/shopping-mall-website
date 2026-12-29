@@ -15,7 +15,7 @@ import '@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from '@supabase/supabase-js'
 import {
   buildConditions, cleanConditions, cleanFeatures, detectImageType, EMPTY_CONDITIONS, matches, MAX_IMAGE_BYTES, MAX_PICKS,
-  parsePrice, rank, refine, suggest, summarize, verifyPicks,
+  parsePrice, parseTypes, rank, refine, suggest, summarize, verifyPicks,
 } from './core.ts'
 import type { Candidate, Conditions, Features } from './core.ts'
 import { choose, readImage, readSentence } from './gemini.ts'
@@ -150,9 +150,9 @@ async function handle(req: Request): Promise<Response> {
   } else basic = true
 
   if (basic) {
-    conditions = { ...EMPTY_CONDITIONS, ...parsePrice(text) }
-    if (aiAllowed && text) notices.push('AI 분석에 실패해 일반 검색 결과를 보여 드립니다. 가격 외의 조건은 반영되지 않았습니다.')
-    else if (text) notices.push('가격 외의 조건은 반영되지 않았습니다.')
+    conditions = { ...EMPTY_CONDITIONS, types: parseTypes(text), ...parsePrice(text) }
+    if (aiAllowed && text) notices.push('AI 분석에 실패해 일반 검색 결과를 보여 드립니다. 가격과 옷 종류 외의 조건은 반영되지 않았습니다.')
+    else if (text) notices.push('가격과 옷 종류 외의 조건은 반영되지 않았습니다.')
   }
 
   // ---- 3. DB로 거르고 정렬 ----

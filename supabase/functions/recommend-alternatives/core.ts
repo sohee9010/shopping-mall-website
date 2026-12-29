@@ -34,6 +34,7 @@ export interface Features {
   formality: number | null
 }
 export interface Conditions {
+  types: string[] // 문장에서 말한 옷 종류. 빈 배열 = 상관없음
   minPrice: number | null
   maxPrice: number | null
   fits: string[] // 허용하는 핏. 빈 배열 = 상관없음
@@ -54,6 +55,7 @@ export interface Candidate {
 export interface Suggestion { key: string; label: string; count: number; conditions: Conditions }
 
 export const EMPTY_CONDITIONS: Conditions = {
+  types: [],
   minPrice: null, maxPrice: null, fits: [], occasions: [], styles: [], colors: [], materials: [],
   excludeColors: [], excludeMaterials: [], excludeStyles: [], formalityMin: null,
 }
@@ -78,6 +80,7 @@ export function cleanFeatures(raw: unknown): Features {
 export function cleanConditions(raw: unknown): Conditions {
   const r = obj(raw)
   return {
+    types: pickList(r.types, SUBTYPES),
     minPrice: pickPrice(r.minPrice), maxPrice: pickPrice(r.maxPrice), fits: pickList(r.fits, FITS),
     occasions: pickList(r.occasions, OCCASIONS), styles: pickList(r.styles, STYLES), colors: pickList(r.colors, COLORS),
     materials: pickList(r.materials, MATERIALS), excludeColors: pickList(r.excludeColors, COLORS),
@@ -104,6 +107,16 @@ export function parsePrice(text: string): { minPrice: number | null; maxPrice: n
   if (min) minPrice = won(min[1], min[2]) + (min[3] === '초과' ? 1 : 0)
   const ok = (n: number | null) => (n !== null && n >= 1_000 ? n : null) // '3개 이하' 같은 숫자를 가격으로 읽지 않는다
   return { minPrice: ok(minPrice), maxPrice: ok(maxPrice) }
+}
+
+/** 문장에 분명히 적힌 옷 종류를 규칙으로 읽는다. AI가 문장을 못 읽었을 때만 쓴다 */
+export function parseTypes(text: string): string[] {
+  const words: [RegExp, string][] = [
+    [/청바지|데님|(?<![가-힣])진(?=\s|$|,)/g, '데님'], [/티셔츠|반팔티/g, '티셔츠'], [/블라우스/g, '블라우스'], [/(?<!티)셔츠/g, '셔츠'],
+    [/니트|스웨터/g, '니트'], [/스커트|치마/g, '스커트'], [/슬랙스/g, '슬랙스'], [/(?<!청)바지|팬츠/g, '팬츠'],
+  ]
+  const notWanted = /^\s*(말고|빼고|제외|싫|아닌|대신|에\s|와\s|과\s|랑|이랑|하고\s*어울|위에|안에)/ // '치마에 어울리는 니트', '블라우스 말고 티셔츠'
+  return words.filter(([re]) => [...text.matchAll(re)].some((m) => !notWanted.test(text.slice(m.index! + m[0].length)))).map(([, type]) => type)
 }
 
 /** AI가 문장에서 뽑은 값 → 검색 조건. '덜 붙게'는 올린 옷의 핏을 기준으로 푼다 */
@@ -135,8 +148,19 @@ export function buildConditions(raw: unknown, text: string, imageFit: string | n
 // ---- 거르기·정렬 ----
 const overlaps = (a: string[], b: string[]) => a.some((x) => b.includes(x))
 
+/** 고객이 쓰는 말과 매장 분류가 다르다: 여성 분류에는 '셔츠·슬랙스'가 없고, 청바지는 분류가 아니라 소재로 알 수 있다 */
+function isType(p: Candidate, type: string): boolean {
+  const denim = p.materials.includes('denim')
+  if (type === '데님') return denim
+  if (type === '팬츠') return ['팬츠', '슬랙스', '데님'].includes(p.category)
+  if (type === '슬랙스') return ['팬츠', '슬랙스'].includes(p.category) && !denim
+  if (type === '셔츠' || type === '블라우스') return ['셔츠', '블라우스'].includes(p.category)
+  return p.category === type
+}
+
 /** 사용자가 직접 말한 조건은 모두 지켜야 통과한다. 가격은 DB에서도 거르지만 조건 제안 계산에도 같은 함수를 쓴다 */
 export function matches(p: Candidate, c: Conditions): boolean {
+  if (c.types.length && !c.types.some((t) => isType(p, t))) return false
   if (c.minPrice !== null && p.price < c.minPrice) return false
   if (c.maxPrice !== null && p.price > c.maxPrice) return false
   if (c.fits.length && !(p.fit && c.fits.includes(p.fit))) return false
@@ -235,7 +259,7 @@ export function summarize(f: Features | null, c: Conditions): { features: string
   return {
     features: f ? [...(f.subtype ? [f.subtype] : []), ...join(f.colors), ...(f.fit ? [label(f.fit)] : []), ...join(f.materials.filter((m) => label(m) !== f.subtype)), ...join(f.styles)] : [],
     conditions: [
-      ...price, ...join(c.fits), ...join(c.occasions), ...join(c.styles), ...join(c.colors), ...join(c.materials),
+      ...join(c.types), ...price, ...join(c.fits), ...join(c.occasions), ...join(c.styles), ...join(c.colors), ...join(c.materials.filter((m) => !c.types.includes(label(m)))),
       ...(c.formalityMin !== null ? [`단정함 ${c.formalityMin}단계 이상`] : []),
       ...(excluded.length ? [`${excluded.map(label).join('·')} 제외`] : []),
     ],
@@ -247,6 +271,7 @@ export function suggest(all: Candidate[], c: Conditions): Suggestion[] {
   const base = all.filter((p) => matches(p, c)).length
   const count = (x: Conditions) => all.filter((p) => matches(p, x)).length
   const options: { key: string; label: string; conditions: Conditions }[] = []
+  if (c.types.length) options.push({ key: 'types', label: `'${c.types.join('·')}' 조건 빼기`, conditions: { ...c, types: [] } })
   if (c.fits.length) options.push({ key: 'fits', label: '핏 조건 빼기', conditions: { ...c, fits: [] } })
   if (c.occasions.length) options.push({ key: 'occasions', label: `'${c.occasions.map(label).join('·')}' 조건 빼기`, conditions: { ...c, occasions: [] } })
   if (c.colors.length) options.push({ key: 'colors', label: '색 조건 빼기', conditions: { ...c, colors: [] } })

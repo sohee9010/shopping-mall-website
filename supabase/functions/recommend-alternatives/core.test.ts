@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  buildConditions, cleanConditions, cleanFeatures, detectImageType, EMPTY_CONDITIONS as E, matches, parsePrice, rank, refine,
+  buildConditions, cleanConditions, cleanFeatures, detectImageType, EMPTY_CONDITIONS as E, matches, parsePrice, parseTypes, rank, refine,
   safeReason, suggest, summarize, verifyPicks,
 } from './core.ts'
 import type { Candidate } from './core.ts'
@@ -100,4 +100,23 @@ test('화면용 요약은 적용한 조건만 한글로 보여 준다', () => {
     { ...E, maxPrice: 100_000, fits: ['relaxed', 'oversized'], occasions: ['work'], excludeColors: ['블랙'] })
   assert.deepEqual(s.features, ['니트', '차콜', '기본 핏', '울'])
   assert.deepEqual(s.conditions, ['100,000원 이하', '여유 있는 핏·오버핏', '출근', '블랙 제외'])
+})
+
+test('문장에서 말한 옷 종류만 통과시키고, 매장 분류에 없는 이름도 알아듣는다', () => {
+  const pants = p(1, { category: '팬츠', materials: ['wool'] })
+  const jeans = p(2, { category: '팬츠', materials: ['denim'] })
+  const skirt = p(3, { category: '스커트', materials: ['wool'] })
+  const pass = (type: string) => [pants, jeans, skirt].filter((x) => matches(x, { ...E, types: [type] })).map((x) => x.id)
+  assert.deepEqual([pass('슬랙스'), pass('팬츠'), pass('데님'), pass('스커트')], [[1], [1, 2], [2], [3]])
+  assert.equal(matches(p(4, { category: '블라우스' }), { ...E, types: ['셔츠'] }), true)
+  assert.equal(matches(p(5, { category: '티셔츠' }), { ...E, types: ['셔츠'] }), false)
+  assert.deepEqual(cleanConditions({ types: ['니트', '신발'] }).types, ['니트'])
+})
+
+test('AI가 실패하면 옷 종류를 규칙으로 읽는다', () => {
+  assert.deepEqual(parseTypes('검은 티셔츠'), ['티셔츠'])
+  assert.deepEqual(parseTypes('8만 원 이하 청바지'), ['데님'])
+  assert.deepEqual(parseTypes('스커트에 어울리는 셔츠'), ['셔츠'])
+  assert.deepEqual(parseTypes('니트 말고 셔츠'), ['셔츠'])
+  assert.deepEqual(parseTypes('사진 속 옷이랑 비슷하게, 출근룩'), [])
 })
