@@ -73,7 +73,7 @@ schema_paths = []
 enabled = true
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-sql_paths = ["./seed.sql", "./seeds/product_options.sql", "./seeds/product_images.sql", "./seeds/order_images.sql", "./seeds/product_dates.sql", "./seeds/lookbook_products.sql", "./seeds/generated_product_images.sql"]
+sql_paths = ["./seed.sql", "./seeds/product_options.sql", "./seeds/product_images.sql", "./seeds/order_images.sql", "./seeds/product_dates.sql", "./seeds/lookbook_products.sql", "./seeds/generated_product_images.sql", "./seeds/alternative_products.sql", "./seeds/product_tags.sql"]
 
 [db.network_restrictions]
 # Enable management of network restrictions.
@@ -446,3 +446,10 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/refund-order/deno.json"
 entrypoint = "./functions/refund-order/index.ts"
+
+[functions.recommend-alternatives]
+enabled = true
+# 함수 안에서 사용자 토큰을 직접 확인한다 (로그인 필수). AI 키는 함수 비밀 값 GEMINI_API_KEY
+verify_jwt = false
+import_map = "./functions/recommend-alternatives/deno.json"
+entrypoint = "./functions/recommend-alternatives/index.ts"

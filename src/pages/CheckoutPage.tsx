@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import Icon from '../components/Icon'
 import { useCartContext } from '../context/CartContext'
+import ProductImage from '../components/product/ProductImage'
 import { useCouponContext } from '../context/CouponContext'
 import { useUser } from '../context/UserContext'
 import { tossPaymentsService, PaymentData } from '../services/tossPayments'
@@ -256,7 +257,7 @@ const CheckoutPage: React.FC = () => {
                         <div className="space-y-4 mb-6">
                             {orderItems.map((item) => (
                                 <div key={item.id} className="flex gap-4 p-4 border border-gray-100 rounded-lg">
-                                    <img src={item.product.image} alt={item.product.name} className="w-20 h-20 object-cover rounded-lg" />
+                                    <ProductImage src={item.product.image} alt={item.product.name} className="w-20 h-20 shrink-0 object-cover rounded-lg" />
                                     <div className="flex-1">
                                         <h3 className="font-semibold text-gray-900 mb-1">{item.product.name}</h3>
                                         <p className="text-sm text-gray-500 mb-2">{item.product.brand}</p>

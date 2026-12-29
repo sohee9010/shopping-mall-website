@@ -109,6 +109,8 @@ export const BRANDS: Record<number, { floor: string; summary: string; story: str
 export const SWATCH_COLORS: Record<string, string> = {
   차콜: '#3d3d3f', 카멜: '#b4885b', 그레이: '#a3a3a3', 크림: '#efe7d6',
   블랙: '#151515', 아이보리: '#f4eee2', 네이비: '#1f2a44', 베이지: '#d9c8ab',
+  화이트: '#ffffff', 라이트블루: '#a9c4dd', 인디고: '#2f4468', 카키: '#6b6b47',
+  브라운: '#6b4a35', 핑크: '#e8c4c4', 버건디: '#6d2233',
   옐로골드: '#d4af5a', 화이트골드: '#dcdcd8',
   '01 로지': '#c56f80', '02 코랄': '#e07c62', '03 브릭': '#9c3f31',
   '21호': '#f0d5bb', '23호': '#e2bd9b',

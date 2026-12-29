@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import ProductImage from './ProductImage'
 
 // 상품 상세 큰 사진 돋보기: 마우스를 올리면 커서가 있는 부분을 2배로 확대해 보여 준다
 // - 확대 기준점(transform-origin)을 커서 위치(%)로 옮기고 scale만 바꾼다 → 큰 이미지를 따로 받지 않음
@@ -26,7 +27,7 @@ const ZoomImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
       onPointerEnter={move}
       onPointerLeave={() => setOrigin(null)}
     >
-      <img
+      <ProductImage
         src={src}
         alt={alt}
         className="h-full w-full object-cover transition-transform duration-200 ease-out motion-reduce:transition-none"

@@ -1,0 +1,969 @@
+{
+  "ranAt": "2026-12-28T23:12:51.928Z",
+  "rows": [
+    {
+      "id": "N01",
+      "answers": 6,
+      "A": {
+        "ms": 21,
+        "items": []
+      },
+      "B": {
+        "ms": 18,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 와이드 치노 팬츠",
+            "wrong": [
+              "성별",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 투턱 와이드 슬랙스",
+            "wrong": [
+              "성별",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 릴랙스 테이퍼드 슬랙스",
+            "wrong": [
+              "성별",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 투턱 와이드 슬랙스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 조거 스웨트 팬츠",
+            "wrong": [
+              "성별",
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2370,
+        "items": [
+          {
+            "name": "LUNELLE 이지 와이드 슬랙스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 스트레이트 핀턱 슬랙스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 슬림 시가렛 팬츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 투턱 와이드 슬랙스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 플루이드 와이드 팬츠",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "슬랙스",
+            "100,000원 이하",
+            "출근"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N02",
+      "answers": 7,
+      "A": {
+        "ms": 20,
+        "items": []
+      },
+      "B": {
+        "ms": 23,
+        "items": [
+          {
+            "name": "SABLE & CO. 새틴 미디 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 울 플리츠 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 아이보리 플리츠 맥시 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 플리츠 롱 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 니트 펜슬 스커트",
+            "wrong": [],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2490,
+        "items": [
+          {
+            "name": "SABLE & CO. 새틴 미디 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 울 플리츠 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 아이보리 플리츠 맥시 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. A라인 미디 스커트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 시폰 플레어 스커트",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "스커트",
+            "데이트"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N03",
+      "answers": 3,
+      "A": {
+        "ms": 38,
+        "items": []
+      },
+      "B": {
+        "ms": 38,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 슬림핏 베이직 티셔츠",
+            "wrong": [
+              "성별",
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 오버핏 롱슬리브",
+            "wrong": [
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 보트넥 스트라이프 티셔츠",
+            "wrong": [
+              "성별",
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 릴랙스 하이게이지 니트",
+            "wrong": [
+              "종류"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 1554,
+        "items": [
+          {
+            "name": "GREYMONT 이지케어 드레스 셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 릴랙스 코튼 셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 슬림 스트레치 셔츠",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "셔츠",
+            "90,000원 이하",
+            "출근"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N04",
+      "answers": 4,
+      "A": {
+        "ms": 37,
+        "items": []
+      },
+      "B": {
+        "ms": 47,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 슬림핏 베이직 티셔츠",
+            "wrong": [
+              "성별",
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 오버핏 롱슬리브",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 보트넥 스트라이프 티셔츠",
+            "wrong": [
+              "성별",
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 코튼 치노 팬츠",
+            "wrong": [
+              "상하의",
+              "종류",
+              "색"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2272,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 머슬핏 립 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 그래픽 오버핏 스웨트셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 하프집업 트레이닝 탑",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "티셔츠",
+            "블랙"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N05",
+      "answers": 4,
+      "A": {
+        "ms": 26,
+        "items": []
+      },
+      "B": {
+        "ms": 28,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 릴랙스 하이게이지 니트",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 루즈핏 하이게이지 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 니트 펜슬 스커트",
+            "wrong": [
+              "상하의",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 루즈핏 와플 니트",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 파인게이지 크루넥 니트",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 1925,
+        "items": [
+          {
+            "name": "LUNELLE 파인 립 하이넥 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 소프트 크루넥 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 오버핏 브이넥 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 루즈핏 하이게이지 니트",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "니트",
+            "100,000원 이하"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N06",
+      "answers": 2,
+      "A": {
+        "ms": 24,
+        "items": []
+      },
+      "B": {
+        "ms": 31,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 셀비지 스트레이트 데님",
+            "wrong": [
+              "핏"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 와이드 워시드 데님",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 빈티지 스트레이트 데님",
+            "wrong": [
+              "핏"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 슬림 테이퍼드 데님",
+            "wrong": [
+              "핏"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 루즈핏 카펜터 데님",
+            "wrong": [],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 1631,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 와이드 워시드 데님",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "데님",
+            "여유 있는 핏"
+          ]
+        },
+        "suggestions": [
+          "'데님' 조건 빼기",
+          "핏 조건 빼기"
+        ],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N07",
+      "answers": 2,
+      "A": {
+        "ms": 37,
+        "items": []
+      },
+      "B": {
+        "ms": 39,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 와이드 치노 팬츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 투턱 와이드 슬랙스",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 릴랙스 테이퍼드 슬랙스",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 투턱 와이드 슬랙스",
+            "wrong": [
+              "성별",
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 조거 스웨트 팬츠",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 1837,
+        "items": [
+          {
+            "name": "GREYMONT 코튼 치노 팬츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 와이드 치노 팬츠",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "팬츠",
+            "100,000원 이하",
+            "베이지"
+          ]
+        },
+        "suggestions": [
+          "예산을 130,000원까지 올리기",
+          "색 조건 빼기"
+        ],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N08",
+      "answers": 3,
+      "A": {
+        "ms": 23,
+        "items": []
+      },
+      "B": {
+        "ms": 24,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 슬림핏 베이직 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 오버핏 롱슬리브",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 보트넥 스트라이프 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 코튼 치노 팬츠",
+            "wrong": [
+              "성별",
+              "상하의",
+              "종류"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2346,
+        "items": [
+          {
+            "name": "SABLE & CO. 슬림핏 베이직 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 보트넥 스트라이프 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 오버핏 코튼 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "티셔츠",
+            "캐주얼"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N09",
+      "answers": 6,
+      "A": {
+        "ms": 22,
+        "items": []
+      },
+      "B": {
+        "ms": 33,
+        "items": [
+          {
+            "name": "SABLE & CO. 실크 리본 블라우스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 벌룬 슬리브 새틴 블라우스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 타이 웨이스트 와이드 팬츠",
+            "wrong": [
+              "상하의",
+              "종류",
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 코튼 핀턱 블라우스",
+            "wrong": [
+              "상황"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 스컬프티드 러플 탑",
+            "wrong": [],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2258,
+        "items": [
+          {
+            "name": "SABLE & CO. 실크 리본 블라우스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 벌룬 슬리브 새틴 블라우스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 스컬프티드 러플 탑",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 스트레이트 코튼 셔츠 블라우스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 시폰 타이넥 블라우스",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "블라우스",
+            "격식 있는 자리"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N10",
+      "answers": 2,
+      "A": {
+        "ms": 28,
+        "items": []
+      },
+      "B": {
+        "ms": 38,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 램스울 크루넥 니트",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 하프집업 니트",
+            "wrong": [
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 릴랙스 하이게이지 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 루즈핏 하이게이지 니트",
+            "wrong": [
+              "성별",
+              "색"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 니트 펜슬 스커트",
+            "wrong": [
+              "성별",
+              "상하의",
+              "종류",
+              "색"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 1562,
+        "items": [
+          {
+            "name": "GREYMONT 메리노 폴로 니트",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 릴랙스 하이게이지 니트",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "니트",
+            "150,000원 이하",
+            "네이비"
+          ]
+        },
+        "suggestions": [
+          "색 조건 빼기",
+          "'니트' 조건 빼기"
+        ],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N11",
+      "answers": 3,
+      "A": {
+        "ms": 33,
+        "items": []
+      },
+      "B": {
+        "ms": 37,
+        "items": [
+          {
+            "name": "LUNELLE 울 캐시미어 더블 코트",
+            "wrong": [
+              "성별",
+              "상하의",
+              "종류",
+              "소재"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 램스울 크루넥 니트",
+            "wrong": [
+              "성별",
+              "상하의",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 울 테이퍼드 슬랙스",
+            "wrong": [
+              "성별",
+              "종류"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 울 와이드 팬츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 싱글 브레스티드 울 코트",
+            "wrong": [
+              "성별",
+              "상하의",
+              "종류",
+              "소재"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2228,
+        "items": [
+          {
+            "name": "LUNELLE 울 와이드 팬츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "LUNELLE 와이드 턱 슬랙스",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 코듀로이 와이드 팬츠",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "팬츠",
+            "울·코듀로이"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    },
+    {
+      "id": "N12",
+      "answers": 4,
+      "A": {
+        "ms": 39,
+        "items": []
+      },
+      "B": {
+        "ms": 39,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 슬림핏 베이직 티셔츠",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 오버핏 롱슬리브",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "SABLE & CO. 보트넥 스트라이프 티셔츠",
+            "wrong": [
+              "성별"
+            ],
+            "soldOut": false
+          },
+          {
+            "name": "GREYMONT 코튼 치노 팬츠",
+            "wrong": [
+              "상하의"
+            ],
+            "soldOut": false
+          }
+        ]
+      },
+      "C": {
+        "ms": 2077,
+        "items": [
+          {
+            "name": "OFFBEAT STUDIO 헤비웨이트 티셔츠",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 오버핏 롱슬리브",
+            "wrong": [],
+            "soldOut": false
+          },
+          {
+            "name": "OFFBEAT STUDIO 파인게이지 크루넥 니트",
+            "wrong": [],
+            "soldOut": false
+          }
+        ],
+        "mode": "ai",
+        "summary": {
+          "features": [],
+          "conditions": [
+            "80,000원 이하",
+            "일상",
+            "캐주얼"
+          ]
+        },
+        "suggestions": [],
+        "priceMismatch": 0
+      }
+    }
+  ]
+}

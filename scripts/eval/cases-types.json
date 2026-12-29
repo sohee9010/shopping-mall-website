@@ -1,0 +1,17 @@
+{
+  "설명": "문장 속 옷 종류를 지키는지 보는 새 테스트 12개. cases.json의 결과로 약점을 찾은 뒤, 추천 코드를 고치기 전에 만들어 커밋했다. 고치기 전과 후에 같은 테스트를 쓴다. N07·N12는 종류를 넓게 말하거나 말하지 않은 문장으로, 지나치게 걸러내지 않는지 본다.",
+  "cases": [
+    { "id": "N01", "gender": "여성", "kind": "하의", "text": "출근할 때 입을 슬랙스, 10만 원 이하", "query": "출근할 때 입을 슬랙스, 10만 원 이하", "keyword": "슬랙스", "priceFilter": { "maxPrice": 100000 }, "expect": { "category": ["팬츠"], "maxPrice": 100000, "occasions": ["work"] } },
+    { "id": "N02", "gender": "여성", "kind": "하의", "text": "데이트할 때 입을 치마", "query": "데이트할 때 입을 치마", "keyword": "스커트", "expect": { "category": ["스커트"], "occasions": ["date"] } },
+    { "id": "N03", "gender": "남성", "kind": "상의", "text": "9만 원 이하 출근용 셔츠", "query": "9만 원 이하 출근용 셔츠", "keyword": "셔츠", "priceFilter": { "maxPrice": 90000 }, "expect": { "category": ["셔츠"], "maxPrice": 90000, "occasions": ["work"] } },
+    { "id": "N04", "gender": "남성", "kind": "상의", "text": "검은색 티셔츠", "query": "검은색 티셔츠", "keyword": "티셔츠", "expect": { "category": ["티셔츠"], "colors": ["블랙"] } },
+    { "id": "N05", "gender": "여성", "kind": "상의", "text": "치마에 어울리는 니트, 10만 원 이하", "query": "치마에 어울리는 니트, 10만 원 이하", "keyword": "니트", "priceFilter": { "maxPrice": 100000 }, "expect": { "category": ["니트"], "maxPrice": 100000 } },
+    { "id": "N06", "gender": "남성", "kind": "하의", "text": "여유 있는 청바지", "query": "여유 있는 청바지", "keyword": "데님", "expect": { "materials": ["denim"], "fits": ["relaxed", "oversized"] } },
+    { "id": "N07", "gender": "남성", "kind": "하의", "text": "베이지색 바지, 10만 원 이하", "query": "베이지색 바지, 10만 원 이하", "keyword": "슬랙스", "priceFilter": { "maxPrice": 100000 }, "expect": { "maxPrice": 100000, "colors": ["베이지"] } },
+    { "id": "N08", "gender": "여성", "kind": "상의", "text": "블라우스 말고 편하게 입을 티셔츠", "query": "블라우스 말고 편하게 입을 티셔츠", "keyword": "티셔츠", "expect": { "category": ["티셔츠"] } },
+    { "id": "N09", "gender": "여성", "kind": "상의", "text": "결혼식에 입고 갈 블라우스", "query": "결혼식에 입고 갈 블라우스", "keyword": "블라우스", "expect": { "category": ["블라우스"], "occasions": ["formal"] } },
+    { "id": "N10", "gender": "남성", "kind": "상의", "text": "네이비 니트, 15만 원 이하", "query": "네이비 니트, 15만 원 이하", "keyword": "니트", "priceFilter": { "maxPrice": 150000 }, "expect": { "category": ["니트"], "maxPrice": 150000, "colors": ["네이비"] } },
+    { "id": "N11", "gender": "여성", "kind": "하의", "text": "울이나 코듀로이로 된 따뜻한 바지", "query": "울이나 코듀로이로 된 따뜻한 바지", "keyword": "울", "expect": { "category": ["팬츠"], "materials": ["wool", "corduroy"] } },
+    { "id": "N12", "gender": "남성", "kind": "상의", "text": "주말에 편하게 입을 옷, 8만 원 이하", "query": "주말에 편하게 입을 옷, 8만 원 이하", "keyword": "티셔츠", "priceFilter": { "maxPrice": 80000 }, "expect": { "maxPrice": 80000, "occasions": ["daily"] } }
+  ]
+}

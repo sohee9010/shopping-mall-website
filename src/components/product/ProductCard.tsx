@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { formatKRW } from '../../utils/format'
 import { useWishlistContext } from '../../context/WishlistContext'
 import QuickViewModal from './QuickViewModal'
+import ProductImage from './ProductImage'
 import { Swatch } from '../../services/swatchService'
 import { Heart, ShoppingBag, X } from 'lucide-react'
 import Icon from '../Icon'
@@ -91,14 +92,12 @@ const HeartButton: React.FC<{ product: ProductCardData }> = ({ product }) => {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, cornerAction, eager = false, swatches }) => {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null) // 실패한 주소만 기억 (다른 색 사진은 다시 시도)
   const [quickViewOpen, setQuickViewOpen] = useState(false)
   const [selectedColor, setSelectedColor] = useState<string | null>(null)
   const [previewColor, setPreviewColor] = useState<string | null>(null)
   // 보여 줄 사진: 미리보기(마우스 올림) > 선택한 색 > 기본 사진. 사진이 없는 색이면 기본 사진 유지
   const colorImage = swatches?.find((s) => s.value === (previewColor ?? selectedColor))?.image
   const imageSrc = colorImage ?? product.image
-  const showImage = !!imageSrc && failedSrc !== imageSrc
 
   return (
     <article className="group relative">
@@ -107,22 +106,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, cornerAction, eager 
         className="block outline-none focus-visible:ring-2 focus-visible:ring-etage-ink focus-visible:ring-offset-2"
       >
         <div className="relative aspect-product overflow-hidden bg-etage-canvas">
-          {showImage ? (
-            <img
-              src={imageSrc ?? undefined}
-              alt={product.name}
-              width={600}
-              height={800}
-              loading={eager ? 'eager' : 'lazy'}
-              decoding="async"
-              onError={() => setFailedSrc(imageSrc ?? null)}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-          ) : (
-            <div aria-hidden="true" className="flex h-full items-center justify-center text-xs tracking-label text-etage-muted">
-              ÉTAGE
-            </div>
-          )}
+          <ProductImage
+            src={imageSrc}
+            alt={product.name}
+            width={600}
+            height={800}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
         </div>
         <div className="pt-3">
           {product.brand && (
